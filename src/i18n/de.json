@@ -170,6 +170,11 @@
     "emailLabel": "E-Mail"
   },
   "footer": {
+    "consent": {
+      "text": "Dürfen wir mit Cookies von Google Analytics Besuche zählen?",
+      "yes": "Erlauben",
+      "no": "Ablehnen"
+    },
     "rights": "Alle Rechte vorbehalten.",
     "slogan": "Wir haben die Geburt der IT miterlebt. Wir wissen, wie sie heute funktioniert – und verstehen, wohin sie sich morgen entwickelt.",
     "variants": "Website-Version",

@@ -69,11 +69,14 @@ describe('страницы локалей', () => {
     }
   });
 
-  it('переносят контейнер GTM вместе с noscript-фолбэком', () => {
-    for (const path of Object.values(pages)) {
+  it('загружают контейнер GTM только после согласия на cookie', () => {
+    for (const path of allPages) {
       const html = read(path);
       expect(html, path).toContain('GTM-W3Z644V');
-      expect(html, path).toContain('<noscript>');
+      expect(html, path).toContain('data-aic="consent"');
+      // Без согласия — ни адреса загрузки в готовой разметке, ни noscript-счётчика.
+      expect(html, path).not.toMatch(/<(script|iframe|link)[^>]*googletagmanager/);
+      expect(html, path).not.toContain('insertBefore(j, f)');
     }
   });
 

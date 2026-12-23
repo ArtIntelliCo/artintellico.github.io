@@ -170,6 +170,11 @@
     "emailLabel": "Correo electrónico"
   },
   "footer": {
+    "consent": {
+      "text": "¿Podemos usar cookies de Google Analytics para contar las visitas?",
+      "yes": "Permitir",
+      "no": "Rechazar"
+    },
     "rights": "Todos los derechos reservados.",
     "slogan": "Vimos nacer la informática. Sabemos cómo funciona hoy y entendemos hacia dónde va mañana.",
     "variants": "Versión del sitio",

@@ -1,0 +1,79 @@
+---
+import { locales, t, type Locale } from '../i18n';
+
+/*
+ * Вопрос о cookie в нижней полосе (VariantBar.astro). Google Tag Manager загружается
+ * только после согласия. Ответ лежит в общей cookie домена aic-consent: её же читает
+ * и ставит ascii.artintellico.com, поэтому на втором сайте человека не спрашивают снова.
+ */
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale).footer.consent;
+const consentText = Object.fromEntries(locales.map((item) => [item, t(item).footer.consent]));
+---
+
+<section class="aic-consent" aria-label="Cookies" data-aic="consent" hidden>
+  <p data-consent="text">{dict.text}</p>
+  <div>
+    <button type="button" data-consent="yes">{dict.yes}</button>
+    <button type="button" data-consent="no">{dict.no}</button>
+  </div>
+</section>
+
+<script is:inline define:vars={{ consentText, GTM: 'GTM-W3Z644V', GA: 'G-95TDQTL9WL' }}>
+  const box = document.querySelector('[data-aic="consent"]');
+  const again = document.querySelector('[data-aic="cookies"]');
+  const part = (key) => box.querySelector(`[data-consent="${key}"]`);
+  const HALF_YEAR = 60 * 60 * 24 * 182;
+  const setCookie = (name, value, age) => {
+    const own = /(^|\.)artintellico\.com$/.test(location.hostname);
+    document.cookie = `${name}=${value}; path=/; max-age=${age}; SameSite=Lax${own ? '; domain=.artintellico.com; Secure' : ''}`;
+  };
+
+  let loaded = false;
+  const load = () => {
+    window[`ga-disable-${GA}`] = false;
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM}`;
+    document.head.append(script);
+  };
+  const unload = () => {
+    window[`ga-disable-${GA}`] = true;
+    for (const name of ['_ga', `_ga_${GA.slice(2)}`]) setCookie(name, '', 0);
+  };
+  const choose = (answer) => {
+    setCookie('aic-consent', answer, HALF_YEAR);
+    box.hidden = true;
+    if (answer === 'granted') load();
+    else unload();
+  };
+
+  part('yes').addEventListener('click', () => choose('granted'));
+  part('no').addEventListener('click', () => choose('denied'));
+  again.addEventListener('click', () => {
+    box.hidden = !box.hidden;
+    if (!box.hidden) part('yes').focus();
+  });
+  // Варианты сами разбирают клавиши на всей странице: Enter и пробел на кнопках до них не доходят.
+  for (const el of [box, again]) el.addEventListener('keydown', (event) => event.stopPropagation());
+
+  const translate = () => {
+    const words = consentText[document.documentElement.lang];
+    if (words) for (const key of ['text', 'yes', 'no']) part(key).textContent = words[key];
+  };
+  new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  translate();
+
+  const was = /(?:^|; )aic-consent=(granted|denied)(?:;|$)/.exec(document.cookie)?.[1];
+  if (was === 'granted') load();
+  box.hidden = was !== undefined;
+</script>

@@ -170,6 +170,11 @@
     "emailLabel": "Email"
   },
   "footer": {
+    "consent": {
+      "text": "May we use Google Analytics cookies to count visits?",
+      "yes": "Allow",
+      "no": "Decline"
+    },
     "rights": "All rights reserved.",
     "slogan": "We saw IT being born. We know how it works today — and we understand where it is heading tomorrow.",
     "variants": "Site version",

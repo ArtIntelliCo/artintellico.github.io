@@ -170,6 +170,11 @@
     "emailLabel": "E-mail"
   },
   "footer": {
+    "consent": {
+      "text": "Pouvons-nous utiliser les cookies de Google Analytics pour compter les visites ?",
+      "yes": "Accepter",
+      "no": "Refuser"
+    },
     "rights": "Tous droits réservés.",
     "slogan": "Nous avons vu naître l'informatique. Nous savons comment elle fonctionne aujourd'hui — et nous comprenons où elle va demain.",
     "variants": "Version du site",
