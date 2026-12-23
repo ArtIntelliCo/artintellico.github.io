@@ -171,9 +171,9 @@
   },
   "footer": {
     "consent": {
-      "text": "Pouvons-nous utiliser les cookies de Google Analytics pour compter les visites ?",
-      "yes": "Accepter",
-      "no": "Refuser"
+      "text": "Nous aimerions utiliser des cookies pour savoir combien de personnes nous rendent visite. Ça vous va ?",
+      "yes": "D’accord",
+      "no": "Non, merci"
     },
     "rights": "Tous droits réservés.",
     "slogan": "Nous avons vu naître l'informatique. Nous savons comment elle fonctionne aujourd'hui — et nous comprenons où elle va demain.",

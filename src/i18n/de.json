@@ -171,9 +171,9 @@
   },
   "footer": {
     "consent": {
-      "text": "Dürfen wir mit Cookies von Google Analytics Besuche zählen?",
-      "yes": "Erlauben",
-      "no": "Ablehnen"
+      "text": "Wir würden gern Cookies nutzen, um zu sehen, wie viele Menschen uns besuchen. Ist das in Ordnung?",
+      "yes": "Ja, gern",
+      "no": "Nein, danke"
     },
     "rights": "Alle Rechte vorbehalten.",
     "slogan": "Wir haben die Geburt der IT miterlebt. Wir wissen, wie sie heute funktioniert – und verstehen, wohin sie sich morgen entwickelt.",
